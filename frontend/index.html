@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnapScript</title>
+    <meta
+      name="description"
+      content="Scan, extract, edit, and recreate text from images and PDFs with OCR and font matching."
+    />
+    <meta name="theme-color" content="#0e8f7e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SnapScript" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OCR + Font Matching Workspace</p>
+          <h1>SnapScript</h1>
+          <p class="subtitle">
+            Scan, extract, edit, and recreate text from images or documents with approximate
+            font matching.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="installButton" class="secondary-button hidden" type="button">Install app</button>
+          <button id="themeToggle" class="secondary-button" type="button">Toggle theme</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="upload-panel card">
+          <div
+            id="dropzone"
+            class="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Upload or drag a file"
+          >
+            <input
+              id="fileInput"
+              type="file"
+              accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf"
+              capture="environment"
+              hidden
+            />
+            <div class="dropzone-copy">
+              <span class="pill">Free OCR</span>
+              <h2>Upload a file</h2>
+              <p>Drag and drop JPG, PNG, or PDF files here, or browse from your device.</p>
+              <button id="browseButton" class="primary-button" type="button">Choose file</button>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button id="openCameraButton" class="secondary-button" type="button">Use camera</button>
+            <label class="select-wrap">
+              OCR language
+              <select id="languageSelect">
+                <option value="eng">English</option>
+                <option value="hin">Hindi</option>
+                <option value="spa">Spanish</option>
+                <option value="fra">French</option>
+                <option value="deu">German</option>
+                <option value="ita">Italian</option>
+                <option value="por">Portuguese</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="statusPanel" class="status-panel">
+            <span class="status-dot"></span>
+            <p>Upload a document to begin.</p>
+          </div>
+
+          <div id="previewMeta" class="meta-grid hidden"></div>
+        </section>
+
+        <section class="workspace card">
+          <div class="workspace-toolbar">
+            <div class="toolbar-group">
+              <button id="copyButton" class="secondary-button" type="button">Copy text</button>
+              <button id="undoButton" class="secondary-button" type="button">Undo</button>
+              <button id="redoButton" class="secondary-button" type="button">Redo</button>
+            </div>
+            <div class="toolbar-group">
+              <label class="inline-control">
+                Font
+                <select id="fontSelect"></select>
+              </label>
+              <label class="inline-control">
+                Size
+                <input id="fontSizeInput" type="number" min="8" max="64" value="18" />
+              </label>
+              <label class="inline-control">
+                Spacing
+                <input id="lineSpacingInput" type="number" min="1" max="3" step="0.1" value="1.5" />
+              </label>
+              <label class="inline-control">
+                Align
+                <select id="alignmentSelect">
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                  <option value="justify">Justify</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="preview-pane">
+              <div class="pane-header">
+                <h3>Original Preview</h3>
+                <span id="previewBadge" class="soft-badge">No file</span>
+              </div>
+              <div id="previewContainer" class="preview-container empty">
+                <p>Preview will appear here after upload or camera capture.</p>
+              </div>
+            </div>
+
+            <div class="editor-pane">
+              <div class="pane-header">
+                <h3>Editable Text</h3>
+                <span id="ocrConfidence" class="soft-badge">Waiting for OCR</span>
+              </div>
+              <textarea
+                id="editor"
+                class="editor"
+                placeholder="Extracted text will appear here..."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="export-panel card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Monetization</p>
+              <h2>Rewarded downloads</h2>
+            </div>
+            <span class="pill muted">Editing stays free</span>
+          </div>
+          <p class="panel-copy">
+            Downloads unlock after a short simulated ad. If the ad is skipped or interrupted, the
+            file stays locked.
+          </p>
+          <div class="export-buttons">
+            <button class="primary-button export-trigger" data-format="pdf" type="button">
+              Download PDF
+            </button>
+            <button class="secondary-button export-trigger" data-format="docx" type="button">
+              Download Word
+            </button>
+            <button class="secondary-button export-trigger" data-format="txt" type="button">
+              Download TXT
+            </button>
+          </div>
+          <div class="banner-ad">
+            <span>Banner Ad Placeholder</span>
+            <p>Non-intrusive ad placement for future monetization.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="cameraDialog" class="modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Capture from camera</h3>
+          <button id="closeCameraButton" class="icon-button" type="button">×</button>
+        </div>
+        <video id="cameraFeed" autoplay playsinline></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+        <div class="modal-actions">
+          <button id="captureButton" class="primary-button" type="button">Capture</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="rewardDialog" class="modal">
+      <div class="modal-card reward-card">
+        <div class="modal-header">
+          <h3>Watch a short ad to download your file</h3>
+          <button id="cancelRewardButton" class="icon-button" type="button">×</button>
+        </div>
+        <p id="rewardMessage">
+          Stay on this screen until the timer completes to unlock your download.
+        </p>
+        <div class="progress-track">
+          <div id="rewardProgress" class="progress-bar"></div>
+        </div>
+        <p id="rewardCountdown" class="countdown">Starting ad...</p>
+      </div>
+    </dialog>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="spinner-card">
+        <div class="spinner"></div>
+        <p>Extracting text with OCR...</p>
+      </div>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
